@@ -34,4 +34,9 @@ insert into pedidos (user_id, status, total, fecha) values
 (1, "cancelado", 45000, "2026-03-05"),
 (4, "paid", 310000.75, "2026-02-25")
 
-create index idx_user_id
+create index idx_user_id on pedidos(user_id);
+create index idx_status on pedidos(status);
+
+SELECT * FROM pedidos WHERE user_id = 1;
+SELECT * FROM pedidos WHERE status = 'PAID';
+SELECT * FROM pedidos WHERE user_id = 1 AND status = 'PAID';
